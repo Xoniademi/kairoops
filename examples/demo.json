@@ -1,0 +1,17 @@
+{
+  "asOf":"2026-12-20T15:00:00Z",
+  "stock":[
+    {"effective":"2026-12-20T08:00:00Z","recorded":"2026-12-20T08:01:00Z","value":100},
+    {"effective":"2026-12-20T08:50:00Z","recorded":"2026-12-20T10:10:00Z","value":90},
+    {"effective":"2026-12-20T11:00:00Z","recorded":"2026-12-20T11:00:00Z","value":140}
+  ],
+  "reserve":[
+    {"effective":"2026-12-20T08:00:00Z","recorded":"2026-12-20T08:00:00Z","value":20},
+    {"effective":"2026-12-20T08:30:00Z","recorded":"2026-12-20T10:30:00Z","value":30}
+  ],
+  "orders":[
+    {"id":"SO-251","at":"2026-12-20T09:00:00Z","units":65,"actual":"send"},
+    {"id":"SO-252","at":"2026-12-20T09:15:00Z","units":75,"actual":"send"},
+    {"id":"SO-253","at":"2026-12-20T11:15:00Z","units":80,"actual":"hold"}
+  ]
+}
