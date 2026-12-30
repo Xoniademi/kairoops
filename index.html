@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>kairoops • XoniAdemi</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f5f1;--ink:#152924;--muted:#52635d;--line:#d8dfda;--accent:#095e51;--tint:#ddf3ea;--warm:#ffe8cb;--paper:#fff}
+body{margin:0;background:var(--bg);font:16px/1.48 system-ui,sans-serif;color:var(--ink)}
+main,header,footer{max-width:1110px;margin:auto;padding:0 28px}
+header,footer,.row,.nav,.toolbar,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-top:25px;padding-bottom:25px;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;letter-spacing:-.6px;font-weight:750;gap:10px}
+#mark{display:grid;place-items:center;background:var(--accent);border-radius:11px;width:39px;height:39px;color:white}
+button,select,.file{background:white;color:var(--ink);border:1px solid #bcc9c4;cursor:pointer;border-radius:9px;padding:11px 15px;font:600 14px system-ui;min-height:44px;max-width:100%}
+button:hover,.file:hover,select:hover{border-color:var(--accent);box-shadow:0 2px 4px #14203316}
+button.solid,button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #d99636;outline-offset:2px}
+.nav,.toolbar{gap:8px;justify-content:flex-start}
+h1{font-size:clamp(32px,4.8vw,56px);line-height:1.06;letter-spacing:-.05em;max-width:870px;margin:13px 0 15px;text-wrap:balance}
+h2{font-size:19px;letter-spacing:-.45px;line-height:1.3;margin:0 0 14px}
+p{margin:9px 0;color:var(--muted);overflow-wrap:anywhere}
+.intro{padding:40px 0 21px}
+.intro p{max-width:740px;font-size:17px}
+small,.eyebrow,footer{font-size:13px;color:var(--muted)}
+.eyebrow{display:block;font:700 11px/1.5 ui-monospace,monospace;letter-spacing:1.4px;color:var(--accent);text-transform:uppercase}
+.pane,details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:18px;margin-top:15px}
+.hero{background:var(--accent);color:white;border-color:transparent}
+.hero .eyebrow,.hero p,.hero small{color:white;opacity:.9}
+.big{display:block;font-size:clamp(36px,5vw,62px);line-height:1.25;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:12px 0;font-weight:720}
+.pill{border-radius:7px;font-weight:650;font-size:13px;background:var(--tint);color:var(--accent);padding:5px 10px;display:inline-block}
+.warn{background:var(--warm);color:#874014}
+.row{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border:0;padding-bottom:0}
+.row>*{min-width:0}
+.stack{display:grid;gap:18px;align-content:start}
+details{margin-top:18px;padding:17px 21px}
+summary{font-weight:650;cursor:pointer}
+textarea{font:14px/1.5 ui-monospace,monospace;width:100%;height:340px;resize:vertical;border:1px solid var(--line);padding:14px;margin:12px 0;border-radius:8px}
+.track{background:#fff3;border-radius:8px;height:15px;position:relative;margin:25px 0 6px;overflow:hidden}
+.track i{position:absolute;background:white;height:100%;border-radius:3px;min-width:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.cell{background:var(--bg);padding:16px;border-radius:10px}
+.cell strong{display:block;font-size:23px;margin:3px 0;text-transform:capitalize}
+.good{background:var(--tint)}
+.hot{background:var(--warm)}
+#state{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding-top:8px}
+#err{color:#902f11;font-weight:600}
+footer{margin:28px auto 36px;padding-top:18px;border-top:1px solid var(--line)}
+input[type=checkbox]{accent-color:var(--accent);width:21px;height:21px;margin:0 10px 0 0}
+label.row{justify-content:flex-start;cursor:pointer;gap:2px}
+label.row small{margin-left:auto}
+.num{font-variant-numeric:tabular-nums}
+hr{border:0;border-bottom:1px solid var(--line);margin:18px 0}
+@media(max-width:750px){.split{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}.intro{padding-top:26px}.pane{padding:19px}header{padding-top:16px;padding-bottom:16px}.nav button{padding:10px 12px}.cell{padding:12px}.brand{width:100%}.row{font-size:14px}}
+</style>
+<header>
+<div class="brand"><div id="mark" aria-hidden="true"></div><span id="title"></span></div>
+<div class="nav"><button id="reset">Reset demo</button><button id="open">Open JSON</button><input type="file" hidden id="file" accept=".json,application/json"><button class="solid" id="export">Save report</button></div>
+</header>
+<main>
+<section class="intro"><span class="eyebrow" id="field"></span><h1 id="headline"></h1><p id="subtitle"></p></section>
+<div id="state"><span class="pill" id="source"></span><small>Local session · No network requests</small></div>
+<p id="err" role="alert"></p>
+<div id="report" aria-live="polite"></div>
+<details id="edit"><summary>Edit input data</summary>
+<p id="hint"></p><textarea aria-label="JSON input" id="editor" spellcheck="false" autocorrect="off" autocapitalize="none"></textarea>
+<div class="toolbar"><button class="solid" id="apply">Run analysis</button><button id="save">Save input</button></div>
+</details>
+</main>
+<footer><strong>by XoniAdemi</strong><span>Independent open-source software · MIT · 1.0.0</span></footer>
+<script>'use strict';
+
+function check(ok, message) {
+  if (!ok) throw new Error(message);
+}
+function shape(value, fields) {
+  check(value && typeof value === 'object' && !Array.isArray(value) &&
+    Object.keys(value).sort().join(' ') === fields.split(' ').sort().join(' ') &&
+    fields.split(' ').every(k => Object.hasOwn(value, k)), 'Expected fields: ' + fields);
+}
+function list(items, max, min = 1) {
+  check(Array.isArray(items) && items.length >= min && items.length <= max,
+    'Expected an array with ' + min + ' to ' + max + ' entries');
+  return items;
+}
+function label(x) {
+  check(typeof x === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9 ._:/-]{0,63}$/.test(x)
+    && x.trim() === x, 'Expected a short printable identifier');
+  return x;
+}
+function unique(values) {
+  check(new Set(values).size === values.length, 'Duplicate identifier or record');
+  return values;
+}
+function qty(x, min = 0) {
+  check(Number.isSafeInteger(x) && x >= min && x <= 1e9, 'Invalid integer quantity or cost');
+  return x;
+}
+function parse(text) {
+  check(typeof text === 'string' && text.length <= 4000000, 'Input too large');
+  let data;
+  try { data = JSON.parse(text); } catch { throw new Error('Invalid JSON'); }
+  return data;
+}
+
+function stamp(t) {
+  check(typeof t === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(t)
+    && Number.isFinite(Date.parse(t)) && new Date(t).toISOString() === t.slice(0,-1)+'.000Z',
+    'Use a real UTC second in YYYY-MM-DDTHH:MM:SSZ form');
+  return t;
+}
+function upper(sorted, value) {
+  let lo = 0, hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo+hi) >>> 1;
+    if (sorted[mid] <= value) lo = mid+1;
+    else hi = mid;
+  }
+  return lo;
+}
+// Sweep effective time. A Fenwick tree of prefix maxima by recording time
+// answers both knowledge cutoffs without scanning the history per order.
+function lookup(history, orders, asOf) {
+  const events = list(history, 50000).slice();
+  for (const e of events) {
+    shape(e, 'effective recorded value');
+    stamp(e.effective);
+    stamp(e.recorded);
+    qty(e.value);
+  }
+  unique(events.map(e => e.effective + '/' + e.recorded));
+  const cmp = (a,b) => a < b ? -1 : a > b ? 1 : 0;
+  events.sort((a,b) => cmp(a.effective,b.effective) || cmp(a.recorded,b.recorded));
+  const times = events.map(e => e.recorded).sort();
+  const tree = new Int32Array(times.length + 1);
+  let pos = 0;
+  function get(limit) {
+    let best = 0;
+    for (let i = upper(times,limit); i > 0; i -= i & -i) best = Math.max(tree[i],best);
+    return events[best-1] || null;
+  }
+  return orders.map(order => {
+    while (pos < events.length && events[pos].effective <= order.at) {
+      const t = events[pos++].recorded;
+      for (let i = upper(times,t); i < tree.length; i += i & -i) tree[i] = pos;
+    }
+    return [get(order.at),get(asOf)];
+  });
+}
+function solve(input) {
+  shape(input, 'asOf stock reserve orders');
+  const asOf = stamp(input.asOf);
+  const orders = list(input.orders, 20000).slice();
+  for (const o of orders) {
+    shape(o, 'id at units actual');
+    label(o.id);
+    qty(o.units,1);
+    check(stamp(o.at) <= asOf, 'Review cutoff precedes an order');
+    check(['send','hold'].includes(o.actual), 'Actual must be send or hold');
+  }
+  unique(orders.map(o => o.id));
+  orders.sort((a,b) => a.at === b.at ? 0 : a.at < b.at ? -1 : 1);
+  const stock = lookup(input.stock,orders,asOf);
+  const reserve = lookup(input.reserve,orders,asOf);
+  const summary = {orders:orders.length, incomplete:0, changed:0, mismatch:0, hindsightOnly:0};
+  const results = orders.map((o,i) => {
+    const [s0,s1] = stock[i], [r0,r1] = reserve[i];
+    const decide = (s,r) => !s || !r ? null : s.value - o.units >= r.value ? 'send' : 'hold';
+    const then = decide(s0,r0), corrected = decide(s1,r1);
+    const stockOnly = decide(s1,r0), reserveOnly = decide(s0,r1);
+    let reason = 'stable';
+    if (!then || !corrected) {
+      reason = 'incomplete';
+      summary.incomplete++;
+    } else {
+      if (then !== o.actual) summary.mismatch++;
+      if (then !== corrected) {
+        summary.changed++;
+        if (o.actual === then) summary.hindsightOnly++;
+        reason = stockOnly === then
+          ? (reserveOnly === then ? 'both_required' : 'reserve')
+          : (reserveOnly === then ? 'stock' : 'either_sufficient');
+      } else if (stockOnly !== then || reserveOnly !== then) reason = 'offsetting';
+    }
+    return {...o,then,stockOnly,reserveOnly,corrected,reason,
+      evidence:{then:{stock:s0,reserve:r0}, corrected:{stock:s1,reserve:r1}}};
+  });
+  return {schema:1,asOf,summary,results};
+}
+if (typeof module !== 'undefined') module.exports = {solve,parse,lookup};
+
+const demo = {"asOf":"2026-12-20T15:00:00Z","stock":[{"effective":"2026-12-20T08:00:00Z","recorded":"2026-12-20T08:01:00Z","value":100},{"effective":"2026-12-20T08:50:00Z","recorded":"2026-12-20T10:10:00Z","value":90},{"effective":"2026-12-20T11:00:00Z","recorded":"2026-12-20T11:00:00Z","value":140}],"reserve":[{"effective":"2026-12-20T08:00:00Z","recorded":"2026-12-20T08:00:00Z","value":20},{"effective":"2026-12-20T08:30:00Z","recorded":"2026-12-20T10:30:00Z","value":30}],"orders":[{"id":"SO-251","at":"2026-12-20T09:00:00Z","units":65,"actual":"send"},{"id":"SO-252","at":"2026-12-20T09:15:00Z","units":75,"actual":"send"},{"id":"SO-253","at":"2026-12-20T11:15:00Z","units":80,"actual":"hold"}]};
+const meta = {
+  name:'Kairoops', accent:'#34347c',tint:'#e8e8ff',icon:'M19 6a9 9 0 1 0 2 7M19 2v5h-5M12 7v6l4 2',
+  field:'02   /   Decision replay',
+  headline:'What did dispatch know at the time?',
+  subtitle:'Hold the order time fixed. Replay it with the stock counts and reserve rules available then, and again with later corrections.',
+  hint:'One stock pool per file. Use UTC timestamps to the second. Stock and reserve are absolute levels, including any earlier commitments. Each decision is evaluated independently.'
+};
+let active;
+function resetView(){ active=0; }
+function view(d,r) {
+  const t = r.results[active], s = r.summary;
+  const explain = {
+    both_required:'Both corrections are needed to flip this decision. Each correction alone leaves it unchanged.',
+    either_sufficient:'Either correction on its own flips the decision.',
+    stock:'The stock correction alone flips the decision. Changing only the reserve does not.',
+    reserve:'The reserve correction alone flips the decision. Changing only the stock does not.',
+    offsetting:'The final decision looks unchanged, but at least one correction alone would have flipped it.',
+    stable:'The result stays the same across all four combinations.',
+    incomplete:'A stock count or rule was missing. There is too little evidence for a comparison.'
+  };
+  const cell = (title,value) => `<div class="cell ${!value?'':value===t.actual?'good':'hot'}"><small>${title}</small><strong>${value||'Unknown'}</strong></div>`;
+  const time = x=>x.replace('T',' ').replace('Z',' UTC');
+  return `<div class="split"><div class="stack"><section class="pane">
+    <div class="row"><label for="order"><b>Order</b></label>
+    <select id="order">${r.results.map((x,i)=>`<option value="${i}" ${i===active?'selected':''}>${esc(x.id)}</option>`).join('')}</select></div>
+    <p>${time(t.at)} · ${fmt(t.units)} units · Recorded action <b>${t.actual}</b></p>
+    <div class="grid">${cell('As known then',t.then)}${cell('Stock corrected',t.stockOnly)}${cell('Reserve corrected',t.reserveOnly)}${cell('Both corrected',t.corrected)}</div>
+    <p>${explain[t.reason]}</p><small>Amber marks a difference from the recorded action. The rule sends an order if stock left after dispatch meets the reserve.</small>
+    </section></div><div class="stack"><section class="pane hero">
+    <span class="eyebrow">Matched then, differs in hindsight</span><strong class="big">${s.hindsightOnly} / ${s.orders}</strong>
+    <p>Across all orders · reviewed at ${time(r.asOf)}</p></section>
+    <section class="pane"><h2>Across the batch</h2>
+    <div class="row">Result changed ${pill(s.changed)}</div>
+    <div class="row">Already differed at the time ${pill(s.mismatch,s.mismatch>0)}</div>
+    <div class="row">Missing evidence ${pill(s.incomplete,s.incomplete>0)}</div>
+    </section></div></div>
+    <div class="split">${['then','corrected'].map(k=>`<section class="pane"><h2>${k==='then'?'Available at dispatch':'Available at review'}</h2>${['stock','reserve'].map(key=>{
+      const event = t.evidence[k][key];
+      return `<div class="row"><b>${key==='stock'?'Stock':'Reserve'} · ${event ? fmt(event.value) : 'Unknown'}</b>${event?`<small>Effective ${time(event.effective)}<br>Recorded ${time(event.recorded)}</small>`:''}</div>`;
+    }).join('')}</section>`).join('')}</div>`;
+}
+function wire() {
+  $('order').onchange = e=>{active=Number(e.target.value);paint();$('order').focus({preventScroll:true});};
+}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt = n => n.toLocaleString('en-GB');
+const pill = (s,warn=false) => '<span class="pill '+(warn?'warn':'')+'">'+esc(s)+'</span>';
+let data, report, sourceName, ticket = 0;
+document.documentElement.style.setProperty('--accent',meta.accent);
+document.documentElement.style.setProperty('--tint',meta.tint);
+$('title').textContent = meta.name;
+$('mark').innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+meta.icon+'"/></svg>';
+for (const id of ['headline','subtitle','field','hint']) $(id).textContent = meta[id];
+function message(text) {
+  report = null;
+  $('export').disabled = $('save').disabled = true;
+  $('report').replaceChildren();
+  $('err').textContent = text;
+  $('source').textContent = 'No active report';
+}
+function paint() {
+  $('report').innerHTML = view(data,report);
+  wire(data,report);
+}
+function run(raw, source, keep=false) {
+  ticket++;
+  $('editor').value = raw;
+  try {
+    const input = parse(raw);
+    const result = solve(input);
+    data = input;
+    report = result;
+    sourceName = source;
+    if (!keep) resetView();
+    $('source').textContent = source;
+    $('err').textContent = '';
+    $('export').disabled = $('save').disabled = false;
+    paint();
+  } catch(e) { message(e.message); }
+}
+function loadDemo() { run(JSON.stringify(demo,null,2),'Example data'); }
+$('reset').onclick = loadDemo;
+$('editor').oninput = () => { ticket++; message('Edits pending. Run analysis to refresh the report.'); };
+$('apply').onclick = () => {
+  run($('editor').value,'Edited data');
+  if (report) $('edit').open = false;
+  $('state').scrollIntoView();
+};
+$('open').onclick = () => $('file').click();
+$('file').onchange = async () => {
+  const file = $('file').files[0];
+  $('file').value = '';
+  if (!file) return;
+  const id = ++ticket;
+  message('Reading file…');
+  $('editor').value = '';
+  try {
+    check(file.size <= 4000000, 'File over 4 MB');
+    const raw = new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if (id === ticket) run(raw,'Imported data');
+  } catch(e) { if (id === ticket) message('Choose a UTF-8 JSON file up to 4 MB.'); }
+};
+function download(value,kind) {
+  if (!report) return;
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
+  link.download = meta.name.toLowerCase()+'-'+kind+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+}
+$('export').onclick = () => download(report,'report');
+$('save').onclick = () => download(data,'input');
+loadDemo();
+</script>
+</html>
